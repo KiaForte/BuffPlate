@@ -148,7 +148,7 @@ body {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: .68rem;
+  font-size: 11px;
   font-weight: 600;
   color: var(--fg-2);
   letter-spacing: .04em;
@@ -167,8 +167,8 @@ body {
   flex-shrink: 0;
   padding-top: 8px;
 }
-.ann-col h3 {
-  font-size: .68rem;
+.ann-col h2 {
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -187,8 +187,8 @@ body {
   flex-shrink: 0;
   margin-top: 1px;
 }
-.ann-text { font-size: .72rem; line-height: 1.55; color: var(--fg-2); }
-.ann-text strong { display: block; color: var(--fg); font-weight: 600; font-size: .7rem; }
+.ann-text { font-size: .75rem; line-height: 1.55; color: var(--fg-2); }
+.ann-text strong { display: block; color: var(--fg); font-weight: 600; font-size: .75rem; }
 
 /* ── Shared app components ───────────────────────────── */
 .app-screen {
@@ -390,7 +390,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>CU Email required</strong>Validates @colorado.edu domain at sign-up to restrict access to enrolled students.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>CU SSO</strong>Delegates auth to CU IdAM — students who already use Canvas don't need a separate password.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>First-time flow</strong>After account creation, users land on Screen 2 (Set Goals) before the main app.</div></div>
@@ -475,7 +475,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Stepper inputs</strong>+/– buttons prevent typos; the value adapts to activity level as a suggestion, not a lock.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Activity level</strong>Tapping a chip auto-adjusts the calorie goal using the Harris-Benedict TDEE formula.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Step indicator</strong>Three-step onboarding — goals, dietary restrictions, dining hall preference.</div></div>
@@ -571,7 +571,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Progress ring</strong>Shows calories remaining. Protein/carbs/fat bars below use distinct colors so colorblind users can distinguish them by position too.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Dinner card</strong>AI-generated suggestion from Nutrislice menu pulled live. "Rebuild" re-runs the generator with different mood inputs.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Feeling like chips</strong>One-tap shortcut to Build a Plate with a pre-selected mood filter.</div></div>
@@ -661,7 +661,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Hall picker</strong>Filters to dining halls open during the selected meal period, pulled from Nutrislice.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Target steppers</strong>Pre-filled from the user's remaining macro budget for the day — editable per meal.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Mood chips</strong>Multi-select. Passed alongside macro targets to the recommendation algorithm to narrow food options.</div></div>
@@ -740,7 +740,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Plate illustration</strong>SVG visualization of the actual items on the plate — colored dots correspond to dish-list color swatches below.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Macro bar per item</strong>Each dish's calorie count contributes to the totals grid. Bar fills show hit vs. target.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Swap button</strong>Replaces that item with another from the same hall's menu that fits the remaining macro budget.</div></div>
@@ -825,7 +825,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Serving stepper</strong>Adjusting serving size recalculates all nutrition values in real time before the item is added to the plate.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Nutrition data</strong>Sourced from Nutrislice's API for the current menu cycle — same data the dining halls publish.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Allergen flags</strong>Users set dietary restrictions in Profile; allergens that match are highlighted in red on this screen.</div></div>
@@ -866,7 +866,7 @@ sup.an {
                 <div style="flex:1;background:rgba(255,255,255,.2);border-radius:2px;height:50%"></div>
                 <div style="flex:1;background:#B9CDBE;border-radius:2px;height:100%"></div>
               </div>
-              <div style="margin-top:8px;font-size:12px;color:#7E9A87">Last 8 hours</div>
+              <div style="margin-top:8px;font-size:12px;color:#A4BFA8">Last 8 hours</div>
             </section>
 
             <!-- Buy / Sell toggle -->
@@ -916,7 +916,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Live price ticker</strong>Dynamic price driven by real-time supply and demand. Sparkline shows today's price history.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Buy / Sell toggle</strong>Switches the listing view: Buy shows available swipes; Sell shows a form to list your own.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Futures listing</strong>Seller locks in today's price for a future date. Buyer gets price certainty; seller gets upside if demand grows.</div></div>
@@ -996,7 +996,7 @@ sup.an {
     </div>
 
     <div class="ann-col">
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Today's totals</strong>Same macro grid component from Screen 5. Consistent data across the app; tapping a bar navigates to the detailed log.</div></div>
       <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Logged meals</strong>Each entry can be tapped to edit items or remove the meal from today's log.</div></div>
       <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Dietary restrictions</strong>Settings row opens a screen to flag allergens; flagged items appear highlighted on Screen 6 (Food Detail).</div></div>
