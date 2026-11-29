@@ -11,7 +11,7 @@ No API key. Unofficial endpoint, so cache results and send a normal User-Agent h
 |----------------------|-------------------------|-------------|
 | C5                   | village-center-dining   | live        |
 | Center for Community | center-for-community    | live        |
-| Sewall               | sewall-dining-center    | coming soon |
+| Sewall               | sewall-dining-center    | live        |
 | Alferd Packer Grill  | alferd-packer-grill     | coming soon |
 
 ## C5 stations (slug: village-center-dining)
@@ -28,6 +28,12 @@ No API key. Unofficial endpoint, so cache results and send a normal User-Agent h
 
 Note: vc-meal-of-the-day uses hyphens, the rest use underscores, and the salad bar
 name really does have a doubled "vc".
+
+## Sewall stations (slug: sewall-dining-center)
+| Station              | Menu type              |
+|----------------------|------------------------|
+| Sewall's Kitchen     | sewall-s-lunch         |
+| Executive Chef's Place | executive-chefs-place |
 
 ## Example data link
 https://colorado-diningmenus.api.nutrislice.com/menu/api/weeks/school/village-center-dining/menu-type/vc_grange/2026/10/29?format=json

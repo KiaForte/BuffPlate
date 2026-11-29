@@ -33,6 +33,15 @@ module.exports = [
       { label: 'Dessert Station',       menuType: 'c4c-dessert-station',               mealTimes: ['lunch', 'dinner'] },
     ],
   },
-  { id: 'sewall', displayName: 'Sewall',      live: false },
-  { id: 'kitt',   displayName: 'Kitt Salad',  live: false },
+  {
+    id: 'sewall',
+    displayName: 'Sewall',
+    slug: 'sewall-dining-center',
+    live: true,
+    stations: [
+      { label: "Sewall's Kitchen",      menuType: 'sewall-s-lunch',       mealTimes: ['breakfast', 'lunch', 'dinner'] },
+      { label: "Executive Chef's Place", menuType: 'executive-chefs-place', mealTimes: ['lunch', 'dinner'] },
+    ],
+  },
+  { id: 'alferd-packer', displayName: 'Alferd Packer Grill', live: false },
 ];
