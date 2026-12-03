@@ -25,6 +25,12 @@ Release Notes 11/16/26
     * Added different modes for what your goal is
     * finished integration of height and weight into meal calculations
 
-Release Notes 11/30/36
+Release Notes 11/30/26
     * Added Sewall Hall Menu
     * Small cosmetic changes
+    * Fixed annotation text sizes and contrast in wireframe doc
+
+Release Notes 12/3/26
+    * Added meal generation feature — generates a full plate based on user macro goals
+    * Integrated nutrition.js for calorie/macro calculations
+    * App deployed on Render
