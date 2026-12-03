@@ -6,6 +6,7 @@ const port = process.env.PORT ?? 3000;
 async function start() {
   await db.query(`
     ALTER TABLE public.users
+      ADD COLUMN IF NOT EXISTS id SERIAL UNIQUE,
       ADD COLUMN IF NOT EXISTS email VARCHAR(100),
       ADD COLUMN IF NOT EXISTS height_in NUMERIC(5,1),
       ADD COLUMN IF NOT EXISTS weight_lbs NUMERIC(6,1),
