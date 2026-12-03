@@ -7,7 +7,30 @@ const { engine } = require('express-handlebars');
 const db         = require('./db');
 const validateRegistration = require('./validateRegistration');
 const { fetchHallMenu } = require('./api/menu');
-const hallsConfig        = require('./config/menus');
+const hallsConfig = require('./config/menus');
+const { generateMeal } = require('./generate/generate');
+const { calculateNutrition, getMealTargets } = require('./generate/nutrition');
+
+const MEAL_TIMES = ['breakfast', 'lunch', 'dinner'];
+const GENDERS = ['', 'male', 'female', 'nonbinary', 'self_describe'];
+
+function readMealProfile(body) {
+  const { height_in, weight_lbs, age, calorie_equation } = body;
+  if (![height_in, weight_lbs, age].every(value => typeof value === 'string')) {
+    return null;
+  }
+
+  const height = Number(height_in);
+  const weight = Number(weight_lbs);
+  const years = Number(age);
+  if (!Number.isFinite(height) || height < 20 || height > 100 ||
+      !Number.isFinite(weight) || weight < 20 || weight > 1100 ||
+      !Number.isInteger(years) || years < 18 || years > 120 ||
+      !['male', 'female'].includes(calorie_equation)) {
+    return null;
+  }
+  return [height, weight, years, calorie_equation];
+}
 
 const app  = express();
 
@@ -76,8 +99,12 @@ app.post('/login', async (req, res) => {
 app.get('/register', (req, res) => res.render('register', { title: 'Create account' }));
 
 app.post('/register', async (req, res) => {
-  const { username, email, password } = req.body;
-  if (!validateRegistration(req.body)) {
+  const { username, email, password, gender = '' } = req.body;
+  const hasProfile = ['height_in', 'weight_lbs', 'age', 'calorie_equation']
+    .some(field => req.body[field] !== undefined && req.body[field] !== '');
+  const profile = hasProfile ? readMealProfile(req.body) : [null, null, null, null];
+
+  if (!validateRegistration(req.body) || !profile || !GENDERS.includes(gender)) {
     return res.status(400).render('register', {
       title: 'Create account',
       error: 'Invalid input.',
@@ -87,8 +114,8 @@ app.post('/register', async (req, res) => {
   try {
     const hash = await bcrypt.hash(password, 10);
     await db.query(
-      'INSERT INTO users (username, email, password) VALUES ($1, $2, $3)',
-      [username, email, hash]
+      'INSERT INTO users (username, email, password, height_in, weight_lbs, age, calorie_equation, gender) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
+      [username, email, hash, ...profile, gender || null]
     );
     res.redirect('/login');
   } catch (err) {
@@ -153,12 +180,101 @@ app.get('/menu', requireLogin, async (req, res) => {
     const inclusionTags = allTags.filter(t => PREFERENCES.has(t)).sort();
     const exclusionTags = allTags.filter(t => ALLERGENS.has(t)).sort();
     const dateLabel     = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    res.render('menu', { title: 'Menu', date: dateLabel, halls, stations, inclusionTags, exclusionTags, noItems: stations.length === 0 });
+    const mealLink = '/generate-meal?' + new URLSearchParams({
+      hall: activeId,
+      ...(dateStr ? { date: dateStr } : {}),
+    });
+    res.render('menu', {
+      title: 'Menu', date: dateLabel, halls, stations, inclusionTags, exclusionTags,
+      noItems: stations.length === 0, mealLink,
+    });
   } catch (err) {
     console.error('[menu route]', err.message);
     res.render('menu', { title: 'Menu', halls, error: 'Could not load today\'s menu. Try again in a few minutes.' });
   }
 });
+
+async function showMealGenerator(req, res) {
+  const { hall = 'c5', date = '' } = req.query;
+  const requestDate = date ? new Date(date) : new Date();
+  if (typeof date !== 'string' || Number.isNaN(requestDate.getTime()) ||
+      !hallsConfig.some(config => config.id === hall && config.live)) {
+    return res.status(400).send('Choose a valid dining hall and date from the menu.');
+  }
+
+  const query = new URLSearchParams({ hall, ...(date ? { date } : {}) });
+  const page = {
+    title: 'Generate a meal',
+    menuLink: '/menu?' + query,
+    generateLink: '/generate-meal?' + query,
+    selectedLunch: true,
+  };
+
+  try {
+    const userId = req.session.user.id;
+    const { rows: [saved] } = await db.query(
+      'SELECT height_in, weight_lbs, age, calorie_equation FROM users WHERE id = $1',
+      [userId]
+    );
+    if (!saved) {
+      return res.status(403).render('generate-meal', {
+        ...page, error: 'Sign in with a registered account to generate a meal.',
+      });
+    }
+    page.canGenerate = true;
+    page.profile = saved;
+    page.maleEquation = saved.calorie_equation === 'male';
+    page.femaleEquation = saved.calorie_equation === 'female';
+
+    if (req.method === 'POST') {
+      const { meal, height_in, weight_lbs, age, calorie_equation } = req.body;
+      const profile = readMealProfile(req.body);
+      page.profile = { height_in, weight_lbs, age };
+      page.maleEquation = calorie_equation === 'male';
+      page.femaleEquation = calorie_equation === 'female';
+      page.selectedBreakfast = meal === 'breakfast';
+      page.selectedLunch = meal === 'lunch';
+      page.selectedDinner = meal === 'dinner';
+
+      if (!profile || !MEAL_TIMES.includes(meal)) {
+        return res.status(400).render('generate-meal', {
+          ...page, error: 'Enter valid profile details and choose a meal.',
+        });
+      }
+
+      let targets;
+      try {
+        targets = getMealTargets(calculateNutrition({
+          height_in: profile[0],
+          weight_lbs: profile[1],
+          age: profile[2],
+          calorie_equation: profile[3],
+        }), meal);
+      } catch (error) {
+        return res.status(400).render('generate-meal', {
+          ...page, error: error.message,
+        });
+      }
+
+      await db.query(
+        'UPDATE users SET height_in = $1, weight_lbs = $2, age = $3, calorie_equation = $4 WHERE id = $5',
+        [...profile, userId]
+      );
+      const items = await fetchHallMenu(hall, requestDate);
+      page.recommendation = generateMeal(items, { meal, targets });
+      if (!page.recommendation) page.error = 'No suitable meal was found for that dining hall and meal time.';
+    }
+    return res.render('generate-meal', page);
+  } catch (error) {
+    console.error('[generate-meal]', error);
+    return res.status(500).render('generate-meal', {
+      ...page, error: 'Could not generate a meal. Try again in a few minutes.',
+    });
+  }
+}
+
+app.get('/generate-meal', requireLogin, showMealGenerator);
+app.post('/generate-meal', requireLogin, showMealGenerator);
 
 app.get('/welcome', (req, res) => {
   res.json({ status: 'success', message: 'Welcome!' });

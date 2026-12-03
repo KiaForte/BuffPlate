@@ -1,0 +1,38 @@
+<div class="page" style="max-width:540px;">
+  <p><a href="{{menuLink}}">Back to menu</a></p>
+  <h1>Generate a meal</h1>
+
+  {{#if error}}
+    <div class="error-msg" role="alert">{{error}}</div>
+  {{/if}}
+
+  {{#if canGenerate}}
+    <form action="{{generateLink}}" method="post">
+      {{> meal-profile-fields required=true}}
+      <div class="form-group">
+        <label for="meal">Meal</label>
+        <select name="meal" id="meal">
+          <option value="breakfast" {{#if selectedBreakfast}}selected{{/if}}>Breakfast</option>
+          <option value="lunch" {{#if selectedLunch}}selected{{/if}}>Lunch</option>
+          <option value="dinner" {{#if selectedDinner}}selected{{/if}}>Dinner</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Save profile and generate meal</button>
+    </form>
+  {{/if}}
+
+  {{#with recommendation}}
+    <section class="card" style="margin-top:24px;padding:20px;">
+      <h2>Recommended portions</h2>
+      <ul>
+        {{#each items}}
+          <li>{{servings}} serving(s) of {{name}}{{#if servingText}} ({{servingText}} per serving){{/if}}</li>
+        {{/each}}
+      </ul>
+      <p><strong>Total</strong> {{totals.calories}} kcal | {{totals.protein}} g protein ·
+        {{totals.carbs}} g carbs | {{totals.fat}} g fat</p>
+      <p><strong>Target</strong> {{targets.calories}} kcal | {{targets.protein}} g protein ·
+        {{targets.carbs}} g carbs | {{targets.fat}} g fat</p>
+    </section>
+  {{/with}}
+</div>

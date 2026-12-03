@@ -196,6 +196,12 @@
     </div>
   {{/unless}}
 
+  {{#if mealLink}}
+    <p style="margin-bottom:18px;">
+      <a href="{{mealLink}}" class="btn btn-primary">Generate a meal</a>
+    </p>
+  {{/if}}
+
   {{!-- Date header --}}
   <header style="margin-bottom:18px;">
     <h1 style="font-family:'Fraunces',Georgia,serif;font-size:2rem;font-weight:500;letter-spacing:-.01em;">{{date}}</h1>
