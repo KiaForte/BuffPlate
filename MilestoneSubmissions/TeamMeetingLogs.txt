@@ -25,15 +25,3 @@ Meeting 11/16/26
     Instructor is aware we're down a person, and we should be graded accordingly
     Talked about reassigning items in the project
     Aidan asked about the exact amount the page is going to prescribe and was advised to round to the nearest scoop/ half scoop
-
-Meeting 11/23/26
-    Benji added Sewall dining hall to the API pull with two active stations
-    Benji updated wireframes document — fixed contrast, font sizes, and heading hierarchy
-    Aidan continuing work on meal generation logic
-    Discussed final feature set and what still needs to be completed before December deadline
-
-Meeting 11/30/26
-    Kai got the app deployed on Render
-    Meal generation feature merged — builds a plate based on user macro goals
-    Benji confirmed Alferd Packer Grill has no live Nutrislice menu types yet, marked coming soon
-    Reviewed remaining deliverables: presentation PDF, project report, UAT, final git tag
